@@ -12,6 +12,9 @@ let pieces = [];
 let running = false;
 let raf;
 
+/* Lock scroll initially */
+document.body.style.overflowY = "hidden";
+
 function resize(){
   canvas.width = window.innerWidth * devicePixelRatio;
   canvas.height = window.innerHeight * devicePixelRatio;
@@ -20,14 +23,14 @@ function resize(){
 window.addEventListener("resize", resize);
 resize();
 
-// NO button dodges
+/* NO button dodges */
 noBtn.addEventListener("mouseover", ()=>{
   const x = Math.random()*220 - 110;
   const y = Math.random()*70 - 35;
   noBtn.style.transform = `translate(${x}px,${y}px)`;
 });
 
-// Confetti
+/* Confetti */
 function makeConfetti(count=240){
   const colors = ["#7c3aed","#c084fc","#ff2d6f","#ffd1dc","#ffffff"];
   pieces = Array.from({length:count},()=>({
@@ -66,26 +69,38 @@ function start(){
   makeConfetti();
   draw();
 }
+
 function stop(){
   running=false;
   cancelAnimationFrame(raf);
   canvas.style.display="none";
 }
 
+/* YES = unlock scroll + second screen */
 yesBtn.addEventListener("click", ()=>{
   question.textContent="YAY Crybaby!! 💜";
   yesBtn.style.display="none";
   noBtn.style.display="none";
+
   secondScreen.classList.remove("hidden");
+
+  /* ✅ enable scrolling after YES */
+  document.body.style.overflowY = "auto";
+
   start();
 });
 
+/* Replay = lock scroll again */
 backBtn.addEventListener("click", ()=>{
   question.textContent="Will you be my Valentine?";
   yesBtn.style.display="inline-block";
   noBtn.style.display="inline-block";
   noBtn.style.transform="translate(0,0)";
+
   secondScreen.classList.add("hidden");
+
+  document.body.style.overflowY = "hidden";
 });
 
+/* Extra confetti */
 okBtn.addEventListener("click", start);

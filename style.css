@@ -18,7 +18,11 @@ body{
   background:
     radial-gradient(circle at top, var(--bg1), var(--bg2)),
     linear-gradient(135deg, #efe3ff, #fff6fb);
-  overflow:hidden;
+
+  /* ✅ FIX: allow vertical scrolling on mobile */
+  overflow-x: hidden;
+  overflow-y: auto;
+
   color:var(--text);
 }
 
@@ -122,6 +126,7 @@ body{
   border:2px solid var(--r1);
 }
 
+/* Confetti */
 #confettiCanvas{
   position:fixed;
   inset:0;
@@ -130,6 +135,7 @@ body{
   z-index:3;
 }
 
+/* Second screen */
 .second{ margin-top:20px; animation:pop .35s ease both; }
 .hidden{ display:none; }
 @keyframes pop{ from{opacity:0;transform:translateY(10px)} to{opacity:1} }
